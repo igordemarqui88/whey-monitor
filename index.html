@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monitor de Whey 100% Concentrado — Amazon + Mercado Livre</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#059669">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Whey Monitor">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -878,6 +885,50 @@
       .chart-row { grid-template-columns: 1fr; gap: 4px; }
       .chart-val { text-align: left; }
     }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .spinning { animation: spin 0.75s linear infinite; }
+
+    .install-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 8px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.13s ease, opacity 0.13s ease;
+    }
+    .install-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast-msg.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -913,6 +964,23 @@
             Cards
           </button>
         </div>
+
+        <button id="refresh-btn" class="icon-btn" type="button" title="Buscar dados mais recentes publicados">
+          <svg id="refresh-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>Atualizar dados</span>
+        </button>
+
+        <button id="install-btn" class="install-btn" type="button" style="display:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Instalar app</span>
+        </button>
 
         <button id="theme-toggle" class="icon-btn" type="button">
           <span id="theme-icon"></span>
@@ -1033,10 +1101,12 @@
     </details>
   </div>
 
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
   <script src="dados.js"></script>
   <script>
     (function () {
-      const data = window.WHEY_DATA || { updatedLabel: "-", filterNote: "", excludedExamples: [], products: [] };
+      let data = window.WHEY_DATA || { updatedLabel: "-", filterNote: "", excludedExamples: [], products: [] };
       const state = {
         search: "",
         store: "ALL",
@@ -1086,12 +1156,25 @@
           "Mercado Livre</span>";
       }
 
-      document.getElementById("meta-date").textContent = "Atualizado em " + (data.updatedLabel || "-");
-      document.getElementById("filter-note").textContent = data.filterNote || "";
+      function renderMeta() {
+        document.getElementById("meta-date").textContent = "Atualizado em " + (data.updatedLabel || "-");
+        document.getElementById("filter-note").textContent = data.filterNote || "";
+        document.getElementById("excluded-list").innerHTML = (data.excludedExamples || []).map((ex) =>
+          '<div class="excluded-item"><strong>' + escapeHtml(ex.name) + '</strong><br><span style="color:var(--subtle);">' + escapeHtml(ex.reason) + "</span></div>"
+        ).join("");
+      }
 
-      document.getElementById("excluded-list").innerHTML = (data.excludedExamples || []).map((ex) =>
-        '<div class="excluded-item"><strong>' + escapeHtml(ex.name) + '</strong><br><span style="color:var(--subtle);">' + escapeHtml(ex.reason) + "</span></div>"
-      ).join("");
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast-msg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("visible"), 3200);
+      }
+
+      renderMeta();
 
       function applyTheme(isDark) {
         document.body.classList.toggle("dark", isDark);
@@ -1488,6 +1571,71 @@
         document.querySelectorAll("#weight-filter .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.weight === "ALL"));
         renderResults();
       });
+
+      const refreshBtn = document.getElementById("refresh-btn");
+      const refreshIcon = document.getElementById("refresh-icon");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", async () => {
+          refreshIcon.classList.add("spinning");
+          refreshBtn.disabled = true;
+          try {
+            if (location.protocol === "http:" || location.protocol === "https:") {
+              const resp = await fetch("./dados.json?t=" + Date.now(), { cache: "no-store" });
+              if (!resp.ok) throw new Error("HTTP " + resp.status);
+              data = await resp.json();
+              window.WHEY_DATA = data;
+              renderMeta();
+              renderResults();
+              showToast("Dados atualizados (" + (data.products ? data.products.length : 0) + " ofertas • " + (data.updatedLabel || "-") + ")");
+            } else {
+              await new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = "./dados.js?t=" + Date.now();
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error("Falha ao recarregar dados.js"));
+                document.body.appendChild(s);
+                setTimeout(() => s.remove(), 2000);
+              });
+              data = window.WHEY_DATA || data;
+              renderMeta();
+              renderResults();
+              showToast("Dados locais recarregados (" + (data.products ? data.products.length : 0) + " ofertas)");
+            }
+          } catch (err) {
+            showToast("Não foi possível atualizar agora.");
+          } finally {
+            refreshIcon.classList.remove("spinning");
+            refreshBtn.disabled = false;
+          }
+        });
+      }
+
+      let deferredInstallPrompt = null;
+      const installBtn = document.getElementById("install-btn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installBtn) installBtn.style.display = "inline-flex";
+      });
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            installBtn.style.display = "none";
+            showToast("Aplicativo instalado!");
+          }
+          deferredInstallPrompt = null;
+        });
+      }
+      window.addEventListener("appinstalled", () => {
+        if (installBtn) installBtn.style.display = "none";
+      });
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
 
       renderResults();
     })();
