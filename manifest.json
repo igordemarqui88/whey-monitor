@@ -1,13 +1,13 @@
 {
-  "name": "Monitor de Whey 100% Concentrado",
+  "name": "Whey Monitor — 100% Concentrado",
   "short_name": "Whey Monitor",
-  "description": "Comparativo de Whey Protein 100% Concentrado na Amazon Brasil e Mercado Livre por R$/g de proteína.",
+  "description": "Comparativo minimalista de Whey Protein 100% Concentrado na Amazon Brasil e Mercado Livre.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#090e1a",
-  "theme_color": "#059669",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "lang": "pt-BR",
   "icons": [
     {

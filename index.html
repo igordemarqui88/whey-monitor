@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monitor de Whey 100% Concentrado — Amazon + Mercado Livre</title>
+  <title>Whey Monitor — 100% Concentrado</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#059669">
+  <meta name="theme-color" content="#09090b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Whey Monitor">
@@ -13,319 +13,446 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f3f6fb;
-      --bg-aura: radial-gradient(900px 380px at 15% -5%, rgba(16, 185, 129, 0.12), transparent 65%),
-                 radial-gradient(800px 340px at 90% 0%, rgba(245, 158, 11, 0.10), transparent 60%);
+      --bg: #fafafa;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --surface-hover: #f1f5f9;
-      --border: #e6ebf4;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --subtle: #64748b;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: #d1fae5;
-      --accent-text: #065f46;
-      --amz-bg: #fff7ed;
-      --amz-border: #fed7aa;
-      --amz-text: #c2410c;
-      --amz-bar: linear-gradient(90deg, #f59e0b, #ea580c);
-      --ml-bg: #fefce8;
-      --ml-border: #fde047;
-      --ml-text: #1e3a8a;
-      --ml-bar: linear-gradient(90deg, #eab308, #2563eb);
-      --top1-bar: linear-gradient(90deg, #10b981, #059669);
-      --warn-bg: #fef2f2;
-      --warn-border: #fecaca;
-      --warn-text: #b91c1c;
-      --ok-bg: #ecfdf5;
-      --ok-border: #a7f3d0;
-      --ok-text: #047857;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.09);
-      --radius: 16px;
-      --radius-sm: 10px;
+      --surface-subtle: #f4f4f5;
+      --surface-hover: #f9fafb;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #0a0a0a;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --cta-bg: #0a0a0a;
+      --cta-text: #ffffff;
+      --cta-hover: #27272a;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --warn: #b45309;
+      --amz-dot: #f59e0b;
+      --ml-dot: #eab308;
+      --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.04);
+      --radius: 14px;
+      --radius-sm: 9px;
     }
 
     body.dark {
-      --bg: #090e1a;
-      --bg-aura: radial-gradient(900px 420px at 15% -5%, rgba(16, 185, 129, 0.14), transparent 65%),
-                 radial-gradient(800px 360px at 90% 0%, rgba(245, 158, 11, 0.09), transparent 60%);
-      --surface: #111827;
-      --surface-alt: #182234;
-      --surface-hover: #1e293b;
-      --border: #263248;
-      --border-strong: #334155;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --subtle: #94a3b8;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.16);
-      --accent-text: #6ee7b7;
-      --amz-bg: rgba(234, 88, 12, 0.16);
-      --amz-border: rgba(251, 146, 60, 0.35);
-      --amz-text: #fdba74;
-      --ml-bg: rgba(250, 204, 21, 0.15);
-      --ml-border: rgba(250, 204, 21, 0.35);
-      --ml-text: #fde047;
-      --warn-bg: rgba(239, 68, 68, 0.15);
-      --warn-border: rgba(248, 113, 113, 0.35);
-      --warn-text: #fca5a5;
-      --ok-bg: rgba(16, 185, 129, 0.15);
-      --ok-border: rgba(52, 211, 153, 0.35);
-      --ok-text: #6ee7b7;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 14px 32px rgba(0, 0, 0, 0.45);
+      --bg: #09090b;
+      --surface: #111113;
+      --surface-subtle: #18181b;
+      --surface-hover: #161619;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --cta-bg: #fafafa;
+      --cta-text: #09090b;
+      --cta-hover: #e4e4e7;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #fbbf24;
+      --warn: #fbbf24;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      background-image: var(--bg-aura);
-      background-attachment: fixed;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.45;
       font-variant-numeric: tabular-nums;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 18px 56px;
+      padding: 28px 20px 64px;
     }
 
-    /* Hero Header */
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      box-shadow: var(--shadow);
+    /* Minimal Slim Open Header */
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .hero-left {
-      display: flex;
-      align-items: center;
       gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .brand-mark {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #10b981, #047857);
-      color: #ffffff;
+    .brand-lockup {
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
-      flex-shrink: 0;
+      gap: 14px;
     }
 
-    .hero-title {
+    .app-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      display: block;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar h1 {
       margin: 0;
-      font-size: clamp(1.3rem, 2.3vw, 1.8rem);
-      font-weight: 800;
+      font-size: 1.25rem;
+      font-weight: 700;
       letter-spacing: -0.025em;
     }
 
-    .hero-sub {
-      margin: 6px 0 0;
+    .topbar-sub {
+      margin: 2px 0 0;
+      font-size: 0.81rem;
+      color: var(--subtle);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
-      color: var(--muted);
     }
 
-    .live-pill {
+    .seg {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: var(--ok-text);
-      font-weight: 700;
-      font-size: 0.76rem;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
-    }
-
-    .pure-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.76rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .seg-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
     }
 
     .seg-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
+      padding: 6px 11px;
+      border-radius: 7px;
       font-family: inherit;
-      font-weight: 700;
-      font-size: 0.81rem;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.14s ease;
     }
     .seg-btn:hover { color: var(--text); }
     .seg-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
 
     .icon-btn {
       border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 11px;
+      background: var(--surface);
+      color: var(--muted);
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
       cursor: pointer;
       font-family: inherit;
-      font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.14s ease, color 0.14s ease;
     }
-    .icon-btn:hover { border-color: var(--accent); background: var(--surface); }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); }
 
-    /* Podium Top 3 */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 0 0 12px;
-      gap: 10px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .section-hint {
-      font-size: 0.8rem;
-      color: var(--subtle);
+    .install-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.79rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
+    .install-btn:hover { background: var(--cta-hover); }
 
-    .podium-grid {
+    /* 3-Column Minimal Summary Strip */
+    .summary-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .podium-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .summary-cell {
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      gap: 6px;
+      border-right: 1px solid var(--border);
     }
-    .podium-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
-    .podium-card.podium-1 { border-top-color: #10b981; }
-    .podium-card.podium-2 { border-top-color: #f59e0b; }
-    .podium-card.podium-3 { border-top-color: #3b82f6; }
+    .summary-cell:last-child { border-right: none; }
 
-    .podium-top {
+    .summary-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+    .summary-val.best { color: var(--emerald); }
+
+    .summary-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .summary-link:hover { color: var(--text); text-decoration: underline; }
+
+    .summary-meta {
+      font-size: 0.81rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .daily-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .preset-btn.active {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: var(--cta-bg);
+    }
+
+    .daily-input {
+      width: 58px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+    .daily-input:focus { border-color: var(--border-strong); }
+
+    /* Single-Row Minimalist Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 210px;
+      min-width: 190px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px 0 34px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--border-strong); }
+
+    select.min-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .chip-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.13s ease;
+    }
+    .chip-toggle:hover { border-color: var(--border-strong); color: var(--text); }
+    .chip-toggle.active {
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      border-color: var(--cta-bg);
+    }
+
+    /* Optional Collapsible Chart */
+    .chart-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .chart-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
 
-    .medal-pill {
-      display: inline-flex;
+    .chart-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 260px) 1fr 110px;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-    }
-    .medal-1 { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
-    .medal-2 { background: var(--amz-bg); color: var(--amz-text); border: 1px solid var(--amz-border); }
-    .medal-3 { background: rgba(59, 130, 246, 0.12); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.3); }
-    body.dark .medal-3 { color: #93c5fd; }
-
-    .podium-ident {
-      display: flex;
-      align-items: flex-start;
       gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+    .chart-row:hover { background: var(--surface-subtle); }
+
+    .chart-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
+    .chart-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .chart-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--muted);
+    }
+    .chart-fill.best { background: var(--emerald); }
+
+    .chart-val {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Results Count Strip */
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin: 0 2px 10px;
+    }
+
+    /* Brand Logo Tile */
     .brand-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       padding: 5px;
-      box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -335,10 +462,9 @@
     .brand-avatar.fallback {
       border: none;
       padding: 0;
-      font-weight: 800;
-      font-size: 0.84rem;
+      font-weight: 700;
+      font-size: 0.78rem;
       color: #ffffff;
-      letter-spacing: 0.02em;
     }
     .brand-logo-img {
       width: 100%;
@@ -347,471 +473,133 @@
       display: block;
     }
 
-    .podium-metrics {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .podium-prot {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.025em;
-    }
-    .podium-price-col { text-align: right; }
-
-    /* Compact KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--subtle);
-    }
-
-    .kpi-value {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-    .kpi-value.accent { color: var(--accent); }
-
-    .kpi-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .kpi-link {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-      margin-top: 2px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .kpi-link:hover { text-decoration: underline; }
-
-    /* Bar Chart Card */
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .legend-dot {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      margin-right: 5px;
-    }
-
-    .chart-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
-    }
-
-    .chart-row {
-      display: grid;
-      grid-template-columns: minmax(190px, 270px) 1fr 125px;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-      padding: 5px 8px;
-      border-radius: 10px;
-      transition: background 0.12s ease;
-    }
-    .chart-row:hover { background: var(--surface-alt); }
-
-    .chart-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .chart-track {
-      height: 12px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .chart-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .chart-val {
-      font-size: 0.81rem;
-      font-weight: 800;
-      text-align: right;
-      color: var(--text);
-    }
-
-    /* Controls Bar */
-    .controls {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 250px;
-      min-width: 210px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--subtle);
-      pointer-events: none;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 10px 12px 10px 36px;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: var(--surface-alt);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); background: var(--surface); }
-
-    select.sort-select, input.daily-input {
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      outline: none;
-    }
-    input.daily-input { width: 68px; text-align: center; padding: 7px 8px; }
-
-    /* Custom Toggle Switches */
-    .switch-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .switch-input {
-      position: absolute;
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .switch-track {
-      width: 34px;
-      height: 20px;
-      border-radius: 999px;
-      background: var(--border-strong);
-      position: relative;
-      transition: background 0.16s ease;
-      flex-shrink: 0;
-    }
-
-    .switch-track::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      transition: transform 0.16s ease;
-    }
-
-    .switch-input:checked + .switch-track { background: var(--accent); }
-    .switch-input:checked + .switch-track::after { transform: translateX(14px); }
-
-    .calc-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      margin-left: auto;
-      padding: 6px 12px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.77rem;
-      font-weight: 800;
-    }
-    .preset-btn.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    /* Store & Mini Tags */
-    .store-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      border: 1px solid transparent;
-    }
-    .store-amazon { background: var(--amz-bg); border-color: var(--amz-border); color: var(--amz-text); }
-    .store-ml { background: var(--ml-bg); border-color: var(--ml-border); color: var(--ml-text); }
-
-    .prod-title {
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .prod-sub {
-      font-size: 0.79rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .mini-tag {
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--muted);
-    }
-    .mini-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
-    .mini-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
-
-    /* Table View */
+    /* Minimalist Table */
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       overflow-x: auto;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1020px;
+      min-width: 920px;
     }
 
     th {
       text-align: left;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--subtle);
-      background: var(--surface-alt);
-      padding: 13px 14px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
     th.sortable { cursor: pointer; }
-    th.sortable:hover { color: var(--accent); }
+    th.sortable:hover { color: var(--text); }
 
     td {
-      padding: 14px;
+      padding: 16px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
     }
-    tr:last-child td { border-bottom: none; }
+    tbody tr:last-child td { border-bottom: none; }
     tbody tr:hover td { background: var(--surface-hover); }
 
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 32px;
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 9px;
-      font-weight: 800;
+    .rank-num {
       font-size: 0.8rem;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      font-weight: 600;
+      color: var(--subtle);
     }
-    .rank-1 { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-    .rank-2, .rank-3 { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
+    .rank-num.top1 { color: var(--emerald); font-weight: 700; }
 
     .prod-cell {
       display: flex;
-      align-items: flex-start;
-      gap: 11px;
+      align-items: center;
+      gap: 12px;
     }
 
-    .pct-bar-bg {
-      width: 96px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--border);
-      overflow: hidden;
-      margin: 5px 0;
-    }
-    .pct-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #10b981, #059669);
-      border-radius: 999px;
-    }
-
-    .prot-cost {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--accent);
-    }
-    .sub-metric {
-      font-size: 0.77rem;
-      color: var(--subtle);
+    .prod-title {
       font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.3;
     }
 
-    .price-main {
-      font-weight: 800;
-      font-size: 0.96rem;
+    .prod-meta {
+      font-size: 0.78rem;
+      color: var(--subtle);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
-    .pix-pill {
+
+    .store-dot {
       display: inline-block;
-      margin-left: 5px;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 1px solid var(--ok-border);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 3px;
+      vertical-align: middle;
+    }
+
+    .warn-note {
+      font-size: 0.75rem;
+      color: var(--warn);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .metric-strong {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .metric-strong.best { color: var(--emerald); }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    .pix-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-left: 4px;
     }
 
     .cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #ffffff;
+      gap: 5px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      background: var(--cta-bg);
+      color: var(--cta-text);
       text-decoration: none;
-      font-weight: 800;
-      font-size: 0.81rem;
+      font-weight: 600;
+      font-size: 0.79rem;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.22);
-      transition: background 0.13s ease, transform 0.13s ease;
+      transition: background 0.14s ease, transform 0.14s ease;
     }
-    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .cta-btn.full-width { width: 100%; padding: 10px 14px; }
+    .cta-btn:hover { background: var(--cta-hover); transform: translateY(-1px); }
+    .cta-btn.full-width { width: 100%; padding: 9px 14px; }
 
-    /* Cards View */
+    /* Minimalist Cards View */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .product-card {
@@ -819,23 +607,31 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease;
     }
-    .product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+    .product-card:hover { border-color: var(--border-strong); }
 
-    .card-metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    .card-nums {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
     .empty-state {
@@ -845,241 +641,165 @@
       padding: 40px 20px;
       text-align: center;
       color: var(--muted);
-      font-weight: 700;
-      box-shadow: var(--shadow);
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
     .reset-btn {
       margin-top: 12px;
       border: none;
-      background: var(--accent);
-      color: #ffffff;
-      padding: 9px 16px;
-      border-radius: 10px;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      padding: 8px 14px;
+      border-radius: 9px;
       font-family: inherit;
-      font-weight: 800;
-      font-size: 0.84rem;
+      font-weight: 600;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
     details.notes-box {
-      margin-top: 20px;
+      margin-top: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 20px;
-      box-shadow: var(--shadow-sm);
+      padding: 13px 18px;
     }
     details.notes-box summary {
       cursor: pointer;
-      font-weight: 800;
-      font-size: 0.91rem;
-      color: var(--text);
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--muted);
     }
     .excluded-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
       margin-top: 12px;
     }
     .excluded-item {
-      padding: 10px 13px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      font-size: 0.81rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-subtle);
+      font-size: 0.78rem;
     }
-
-    @media (max-width: 1080px) {
-      .podium-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .calc-group { margin-left: 0; }
-    }
-    @media (max-width: 720px) {
-      .podium-grid, .cards-grid, .kpi-grid { grid-template-columns: 1fr; }
-      .chart-row { grid-template-columns: 1fr; gap: 4px; }
-      .chart-val { text-align: left; }
-    }
-
-    .install-btn {
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      padding: 8px 13px;
-      border-radius: 11px;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: transform 0.13s ease, opacity 0.13s ease;
-    }
-    .install-btn:hover { transform: translateY(-1px); opacity: 0.92; }
 
     .toast-msg {
       position: fixed;
       bottom: 20px;
       right: 20px;
       z-index: 999;
-      background: var(--text);
-      color: var(--bg);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      box-shadow: var(--shadow-lg);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .toast-msg.visible {
-      opacity: 1;
-      transform: translateY(0);
+    .toast-msg.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 960px) {
+      .summary-strip { grid-template-columns: 1fr; }
+      .summary-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .summary-cell:last-child { border-bottom: none; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .chart-row { grid-template-columns: 1fr; gap: 3px; }
+      .chart-val { text-align: left; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="hero-card">
-      <div class="hero-left">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 7h12l-1 13H7L6 7Z"/>
-            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
-            <path d="M9 12h6"/>
-            <path d="M12 9v6"/>
-          </svg>
-        </div>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img class="app-icon" src="./icon-192.png" alt="Whey Monitor">
         <div>
-          <h1 class="hero-title">Monitor de Whey 100% Concentrado</h1>
-          <div class="hero-sub">
-            <span class="live-pill"><span class="live-dot"></span><span id="meta-date">Atualizado em 02/12/2026</span></span>
-            <span class="pure-pill">Somente WPC Puro • Zero Blends</span>
-            <span>Amazon Brasil + Mercado Livre</span>
-          </div>
+          <h1>Whey Monitor</h1>
+          <p class="topbar-sub" id="meta-date">100% Concentrado · Amazon &amp; Mercado Livre · 02/12/2026</p>
         </div>
       </div>
 
-      <div class="hero-actions">
-        <div class="seg-group" id="view-toggle" aria-label="Modo de visualização">
-          <button type="button" class="seg-btn active" data-view="table">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-            Tabela
-          </button>
-          <button type="button" class="seg-btn" data-view="cards">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            Cards
-          </button>
+      <div class="topbar-actions">
+        <div class="seg" id="view-toggle" aria-label="Modo de visualização">
+          <button type="button" class="seg-btn active" data-view="table">Tabela</button>
+          <button type="button" class="seg-btn" data-view="cards">Cards</button>
         </div>
 
         <button id="install-btn" class="install-btn" type="button" style="display:none;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Instalar app</span>
         </button>
 
-        <button id="theme-toggle" class="icon-btn" type="button">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema" title="Alternar tema">
           <span id="theme-icon"></span>
-          <span id="theme-label">Modo escuro</span>
         </button>
       </div>
     </header>
 
-    <section aria-label="Pódio Top 3">
-      <div class="section-head">
-        <h2>Pódio Top 3 pelos filtros atuais</h2>
-        <span class="section-hint">Clique em qualquer botão para abrir o anúncio real</span>
+    <section class="summary-strip" id="summary-strip"></section>
+
+    <section class="filter-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="search-input" class="search-box" type="search" placeholder="Buscar marca, sabor ou vendedor...">
       </div>
-      <div class="podium-grid" id="podium-grid"></div>
+
+      <div class="seg" id="store-filter">
+        <button type="button" class="seg-btn active" data-store="ALL">Todas</button>
+        <button type="button" class="seg-btn" data-store="Amazon">Amazon</button>
+        <button type="button" class="seg-btn" data-store="Mercado Livre">Mercado Livre</button>
+      </div>
+
+      <select id="weight-select" class="min-select" aria-label="Filtrar peso">
+        <option value="ALL">Todos os pesos</option>
+        <option value="SMALL">900g – 1 kg</option>
+        <option value="LARGE">1,8 kg – 2 kg</option>
+      </select>
+
+      <select id="sort-select" class="min-select" aria-label="Ordenar por">
+        <option value="proteinCost">Menor R$/g proteína</option>
+        <option value="kgCost">Menor R$/kg</option>
+        <option value="price">Menor preço</option>
+        <option value="rating">Melhor nota</option>
+        <option value="sales">Mais vendidos</option>
+      </select>
+
+      <button type="button" id="official-chip" class="chip-toggle">Loja oficial</button>
+      <button type="button" id="clean-chip" class="chip-toggle">Sem alertas</button>
+      <button type="button" id="chart-chip" class="chip-toggle">Gráfico</button>
     </section>
 
-    <section class="kpi-grid" id="kpi-grid"></section>
-
-    <section class="chart-card" id="chart-section">
-      <div class="section-head" style="margin-bottom:4px;">
-        <h2>Comparativo de Custo por 100g de Proteína Pura (Top 8)</h2>
-        <div class="chart-legend">
-          <span><span class="legend-dot" style="background:#10b981;"></span>#1 Melhor custo</span>
-          <span><span class="legend-dot" style="background:#f59e0b;"></span>Amazon</span>
-          <span><span class="legend-dot" style="background:#eab308;"></span>Mercado Livre</span>
-        </div>
+    <section class="chart-panel" id="chart-panel" style="display:none;">
+      <div class="chart-head">
+        <span>Custo por 100g de proteína pura (Top 8 pelos filtros)</span>
+        <span style="font-size:0.74rem; color:var(--subtle);">Clique em uma barra para abrir a oferta</span>
       </div>
       <div class="chart-list" id="chart-list"></div>
     </section>
 
-    <section class="controls">
-      <div class="controls-row">
-        <div class="search-wrap">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input id="search-input" class="search-box" type="search" placeholder="Buscar marca, sabor ou vendedor...">
-        </div>
-
-        <div class="seg-group" id="store-filter">
-          <button type="button" class="seg-btn active" data-store="ALL">Todas</button>
-          <button type="button" class="seg-btn" data-store="Amazon">Amazon</button>
-          <button type="button" class="seg-btn" data-store="Mercado Livre">Mercado Livre</button>
-        </div>
-
-        <div class="seg-group" id="weight-filter">
-          <button type="button" class="seg-btn active" data-weight="ALL">Todos pesos</button>
-          <button type="button" class="seg-btn" data-weight="SMALL">900g – 1 kg</button>
-          <button type="button" class="seg-btn" data-weight="LARGE">1,8 kg – 2 kg</button>
-        </div>
-
-        <select id="sort-select" class="sort-select" aria-label="Ordenar por">
-          <option value="proteinCost">Ordenar: Menor R$/g de proteína</option>
-          <option value="kgCost">Ordenar: Menor R$/kg</option>
-          <option value="price">Ordenar: Menor preço total</option>
-          <option value="rating">Ordenar: Melhor avaliação</option>
-          <option value="sales">Ordenar: Mais vendidos</option>
-        </select>
-      </div>
-
-      <div class="controls-row">
-        <label class="switch-label">
-          <input type="checkbox" class="switch-input" id="official-only">
-          <span class="switch-track"></span>
-          <span>Só Amazon.com.br ou Loja Oficial</span>
-        </label>
-
-        <label class="switch-label">
-          <input type="checkbox" class="switch-input" id="hide-warnings">
-          <span class="switch-track"></span>
-          <span>Sem alertas (estoque, prazo ou dose 50g)</span>
-        </label>
-
-        <div class="calc-group">
-          <span>Consumo diário de proteína:</span>
-          <button type="button" class="preset-btn" data-daily="21">21g</button>
-          <button type="button" class="preset-btn active" data-daily="30">30g</button>
-          <button type="button" class="preset-btn" data-daily="42">42g</button>
-          <button type="button" class="preset-btn" data-daily="50">50g</button>
-          <input id="daily-protein" class="daily-input" type="number" min="5" max="250" step="1" value="30" aria-label="Gramas de proteína por dia">
-          <span>g/dia</span>
-        </div>
-      </div>
-    </section>
+    <div class="results-meta" id="results-meta"></div>
 
     <div class="table-wrap" id="table-view">
       <table>
         <thead>
           <tr>
             <th>#</th>
-            <th>Produto &amp; Vendedor</th>
-            <th>Concentração</th>
-            <th class="sortable" data-sort="proteinCost">Custo Proteína</th>
-            <th class="sortable" data-sort="kgCost">Preço &amp; R$/kg</th>
+            <th>Produto</th>
+            <th>Pureza</th>
+            <th class="sortable" data-sort="proteinCost">Custo proteína</th>
+            <th class="sortable" data-sort="kgCost">Preço</th>
             <th>Rendimento</th>
-            <th class="sortable" data-sort="rating">Avaliação &amp; Vendas</th>
-            <th>Link Real</th>
+            <th class="sortable" data-sort="rating">Avaliação</th>
+            <th></th>
           </tr>
         </thead>
         <tbody id="table-body"></tbody>
@@ -1089,15 +809,15 @@
     <div class="cards-grid" id="cards-grid" style="display:none;"></div>
 
     <div id="empty-state" class="empty-state" style="display:none;">
-      <div>Nenhum produto encontrado com esses filtros.</div>
+      <div>Nenhuma oferta encontrada com esses filtros.</div>
       <button type="button" id="reset-filters" class="reset-btn">Limpar filtros</button>
     </div>
 
     <details class="notes-box">
-      <summary>Critérios do cálculo e produtos descartados (blends, 3W e pegadinhas)</summary>
-      <p id="filter-note" style="margin:10px 0 6px; font-size:0.86rem; color:var(--muted);"></p>
-      <p style="margin:0 0 10px; font-size:0.84rem; color:var(--subtle);">
-        <strong>Fórmula usada:</strong> Proteína total = Peso líquido &times; (Proteína por dose &divide; Tamanho da dose). Custo por grama de proteína = Preço atual &divide; Proteína total. O rendimento diário divide a proteína total pelo consumo informado em g/dia.
+      <summary>Critérios do filtro e produtos descartados (blends e 3W)</summary>
+      <p id="filter-note" style="margin:10px 0 6px; font-size:0.81rem; color:var(--muted);"></p>
+      <p style="margin:0 0 10px; font-size:0.79rem; color:var(--subtle);">
+        Cálculo: Proteína total = Peso líquido &times; (Proteína por dose &divide; Tamanho da dose). Custo/g = Preço &divide; Proteína total.
       </p>
       <div id="excluded-list" class="excluded-grid"></div>
     </details>
@@ -1116,6 +836,7 @@
         sort: "proteinCost",
         officialOnly: false,
         hideWarnings: false,
+        showChart: false,
         dailyProteinG: 30,
         view: "table"
       };
@@ -1130,72 +851,58 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
       const BRAND_STYLE = {
-        "Integralmédica": { abbr: "IM", bg: "linear-gradient(135deg, #0f766e, #115e59)", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAn1BMVEVHcExcXFvW1ta4uLfq6uo9PDtLS0r7+/v6+vr////BwcHJyclra2qUk5Py8vKlpqWvr67l5eV8fHuDg4P19fX9/f39/f37+/v8/f309PT29/f6+vr/GRodHRv///8ZGRfiJBoPDwwDAgDKyckqKih2dXT19fXs6+uKionj4eCcnJsLHBvSHRNzGRWkHRbvp6VEFBHhMyvdZWGqQTxHcEy59d6UAAAANXRSTlMA/v7+k/7+/jbm/g/+/mf+/ib+/o7h07bHnKeu////////////////////////////////ANeU0DEAAAkKSURBVHic7Vttl6I8EhUwRBGEhrZfD8EEJIBKOzP//7/trQT7Zc+zZ1Zmp/Nl65xpEFNJpe6tqoSJi8X/5W/IZuN4/KVjA56fnQ6/eRYrx+Pv7lwa8CzEq8PhN/dCiK1DA565EGt3MYD580A7ROCe8+HA3SEA/r1dsrWrGCD+vY1Kv7qiwD0Xbz/OsasYQP7hb6fTMXKVhWj++/3I/EdH42P++/3+HLdOEKD4fzvt96dLKpwgYPgHB4ylfnIw/GaJ+MP8gYDnJAYs//aEwLB2sBSg/GPG34+V//TtWWiD/G/9Twi09989PtUfwz8SFzHwzj+iAPMfvn38Kf5cIfDBPxMDCf/mGKD5nz4MUP7D91Jg+Yl/FISMfy8Cn/lnY+B7Edh+5h8hcKz/rA6ststb5OUz/2wM6Iebelguvzhsu8OK/ib5Ov7+Utyoz/nuU+WCQ/lt8sX/FITRrT2IT5vIVSv87nCL/JzGHScejmV+kz6k88XLNP7mUURM3iIXM+7pfLlcC9HxJn0job66YMX9Upb/vRzPZvKX49Hc0YcbtN9FddfAfRWHW8cfz5fyOJlCCBxnGCCvC6iNqMvqBsXzOJrRyZbxisAMAyo2raFXIr/FAeW5PF7HO04UmDE8DGj6pTHgXoe3OKD8NNvjNQZmydWAV7+5yYAPqS5/gAAgsFv5zVM0c/wrB0+XWdpVaEl4t8sUfazoX0UXe/38oPznB+Dg6TQhQM+niXxpY27sp/JzB4iCgw3D1bpQxAhrgu1p6kgaa8BQ+cVH10+VHE+XZjQITH3jq0pe7TF/pB1XyurDRNtEJfZlxlYwfBH6SdXVESRVcW0kaOIAl6hTqojoQdrk5ousVOYmysdfaXSmGKgYdIMgyJqqSalxEJZDZLpr5MGPVYwvg2hQqenZIwtUYJdQ9xwOkIUYSt/WqTC119qbCpfq7DWqanuTq8BcW++X1mfKQjKf2hZq0k6bqbtERcLzWtuDslcfcy7VtJd/7cmAVOSsF1SjRBIIXLgYEiqauGW1rXSp0qLl6CJVNW9b3ORe658JATVMBqSyt0pBqO1NBi0Gq6DQJiX9RemFC6pKm5fKG8PBqm5hZR96By06Fg7C97wmEkkYHlrO+jYOIQ0TOgxZIAaFC4NdRSyykWJARrxLBQpcil68MAxEEnM/9LxaZFJo5mN+kKYkvbAlA6RnE+EdTxQlpZ4dRKAkHBdKzCdTUvU6VJLBLO0rU79iaqEScaCPlQp43ImOYqBqfM3SlmWi6OBn06YwfUSiC+GNVivDQiKjVK0GBKprbRBwVKIKY5QJ4MINV1UVoTxVTeszqTyReTxQhv0dWkgZwEQaVPkaM41NDDDo+37TizCjNipoPThEwTAeFiLxYNUUitRYUOqTmX2nutXkjpzXINZBSo/7qmI+byoZ834YBkwBPTQpGE6dh6HHeZMQpwPel1qEBoEY+jxouGCRCKClNRgVyyrsdZWJwwFWmaFTihSCBQFZ253cfY9KIMnnPZCRhAOpqXde8TgTMbG4Bei677XwwS8bJ5Xoic+lTETGxMAM2pbnDech5gP0QK/E1juknmtkwBj/9b0SVCVmr6gzRTiAHvCYtKs80Ye9YAU438PDVh1OMGTOAO/FeDUTed7GBzzRVitg1B3NB/RqotZEPuykKBBtTKhPpegBlQBQicYTdVMpQh9qA+CreVIURReDxU0YJzwKdev7Gh3nIosPsU/gDIYOTS2aoGWD6ABhDq2CFSIATcAaorDuTcHFnLo4znsqv3J6o7ZZp4o4qDF3IGNwUOSxigEHI0wEYC6MykXUlBn4lIpYqarmIIVxLTjYqrpHLMY5PGgEfEF3IOmBRw2vG5OZtSjRH1xSEe1sELS5osVRjbkjCEqgiPgSnoXPSA5/KDAiH6jzAU194aEfX1P2ME0w78qPJMICzcyTKuIHXEDSQQwUvnYqNCevrSkPDlMlaMkdB0puQEZaHHo8BLH1QOIhKxGvhWfsyjGWJqZnrS99TpQf8likTKeN7oFFneBJUvo8S5IBzIVWJvwEH7pY8JTiCq4uVW1fKL30CAiaHjyO0BuQS+EGEPOdscWU5hFYHFkEmY5NQZBdJsqniSg8fqBYnKpFzybCRrgBHDYy4ilfE27Kvs7YPPqKrBFx2Pook5EJAuIPWGoLTtiYAsI7SmegC9JYMEXDeeq5iATADxPQI7FPgtiajxzOubqWItZO5Y7SwLQaeaAkp/KCsSIGMnHHMHTnEWe9jqQoZVjgGpeso5xZFkXDCvNVeJpu2KFgYQIFTza5eeKFnb1WpCVj+0F6tj16QcYzHLxbmxQlkX6VtDeUZM2CQVoOVvZGTo8rRW3pwXncj1MTo4+/1MiIvF6tlpw+vHdJHPyoBLPkeD7N3JAYkdnDtBwKZxswezlc0gqufrSliLOZS2LaFM1cDpMBzLdb462ebcBp9oakLN9XI39iwJ8gQEtAuzU3S+JZcpm5KTeC4rGb3s1g1TCrC7NHn01BlLPpBdFqjfXHHCEOno+zVJEyDu315cjmqc2bWYJd2WWeZtMUWizf34+J1q9nSPBjP7I5ihCfi08vNR/FLOl/7M/575v9B3n69JJy87pb3y68Pp2wAJqhCdk9f/mvpc3qdtnyt9PY6McZqpD/wVv9bftzf+4cnlW4b0/7Mto5Oy2yeexPY9i7Oy1y9/B2Ors8LXK3fjtdMu7uxNSW/xxl+/L7hn/NgPbneHB5Yuql/3EJdg4Pze3exsZ/dHhki7+5Oi1iZcV/XlLh8NzmUv9qnJwWucprP7o5LTLJ5qm+pC5Oi1zlbvemHJwW+ZDV+uDitMiHYC+ROqwD9H9MzHcZA4unyGuXv2/212TDk87p4ekVj/0Hl8fXtzrnLhFY3PeByyxEibh3mYUWm4deO/0Bwd1af/eJqa+y5Xzncnw6QOayDmAzLdwisHkQ33xm7d9kxYXDDYk1wOVPOGgxsHY6/uLFMQKLB8cIbLizn3BYWblGYOkYgcWL2x+SYVPk6CccV7nbOUZg5TgGFlvHCCyWjhFYvDhdCtArWse/p71zuhiDbB3HwMIxAxYb1wYsHFPwb8i/AD3nbO6vGIe1AAAAAElFTkSuQmCC" },
-        "Dark Lab":       { abbr: "DL", bg: "linear-gradient(135deg, #334155, #0f172a)", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAJGVYSWZJSSoACAAAAAEAPAECAAkAAAAaAAAAAAAAAGltYWdlcnk0AAAnPYy6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGzSURBVHgB7VbBUcMwEFzgw9N0ICogVICogFABpoN0QKiAEgI/fgkVhA4SKog7CPzyC3ej8/jskYkly3xgZ3Zkn+S71fl0NvDXcdRxnW2xfxILGQfDiLg/wBVxRhxjANgOAjQ3xBwJ0SUDbUIMEiCLFFDyDpGw6nrZU4RFBGYNMTGBt3AFymOGQGyIE1TqY7LAPsZyHSQg9ziayk5i0p8jAJkE3Cci+zJtwY49Nj52b8QzuE55j7BOVxCv5dlz4gtcHYzQAwbdsuLb7RPcq1uiJwxxDrebiQqai40D+AqtXLtCQujueKi6raxb+CaPES/Ad+2DkXGBRDCo1wOntpkFvrdq7RaJUB5RDjqWIBvhXM3xOEO9bzwgAUqnVtl0QR5icDvW4IenqI6TEVuG7h3SNp2GFCE3o3fil9zncK+B7euOPtZ9BDCMcnKBqsI/GusKuG6o8QxPR409hgw+flctc48i4lbGQmy9YeAK0aJ6ryxkiXo71sjww8foBGHgFF4Sb4g74qkIsDLPu+SP0Kt6ZoeBftsN6rveiphBfs3bBJTNJ//NwFqARaJf7xj06mr/KPENYyP58+Gwar0AAAAASUVORK5CYII=" },
-        "Vitafor":        { abbr: "VF", bg: "linear-gradient(135deg, #0284c7, #0369a1)", logo: "data:image/png;base64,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" },
-        "Max Titanium":   { abbr: "MT", bg: "linear-gradient(135deg, #dc2626, #991b1b)", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAkFBMVEX///8AAADNGB5QUFCysrL29vYxMTHCwsK4uLgQEBDyyMn0ztDw8PDVVljMDRX5+fnQJSrLAABzc3NbW1upqamgoKAVFRWGhoYaGhrb29vh4eHIyMglJSU5OTnLAAhhYWGUlJRCQkLUREjdc3bdbXDjgYTRMzf+4OHmkpR8fHzqnqDwtLbxvb9JSUn66OjsqqyYHTL+AAADvElEQVR4nO2a6XKqQBCFBxEXJCCKUcDdJJjkSt7/7S47Ac5gKKdJpWq+f2IqfeyZ6W1gTCKRSCQSiUTy99CfCi6/IsB6ss0UW/8VAWxmDxL2Lz0Z9Hx1pJTctNd9bN98C4YKYCjavjOtWXCCNzMSYF+NXQ8CtPeGha32EbnAHLAVsi9awAGYWFuRC8xPb9ODAAeZ2Hj/7P0T1CZagAdXWVmyiznzsX2xAsYcI/7sYnEcIFbAgmPk5rEJ5yuhAri/Ullp2z4EaHgLROx4vhEsYMQ1w0cKkAKkAClACpACKAWMUBWo9ijgHdUHbu3zhFKA0bS/qj9zNCPGohCwYOu6/ZFXF3BaJiwMCgGWV9+WRwa8krqGRECjG9K4AqYCXAAEGNWD4DCuAGVNIqDaK92MFgEjl0SAd6o6gC9AOT4uYKdMv6G8x2drUn5eskTA9LnewWd4DyvwxxUSn2rlw8SANfYd3CdHx7YnGtEh4/nxXfAjPO4uWAiJh3fhdpBRG92HfTiqytj2YN+6tQgQmhs54FFVjioiJ7ViPLcKSGIVKbwjWOwC4oPAG1WViEjLLSzvCtiS7gLeGO07R0L7Wr0kRmwez0lc4CC1AV1O4ieBKmQ56d4RLFxAdBR9FINOSMH4cWOhXhKkjyw0rFx6aIS6fFyA9TKY54TpIxSDpj47IhcISMtBdlU1sL+yJ8jQmr1aaBF2nXaBMWkyZpdUgXnW/OQJ3IHa5zyAwalTWjZQibMKz2aiQOfX4cowPNv4JqFbWoYXJcbXPrkstPjh/6Zd7cFe91GR3C0noduII4tdYGMPp0zC+DrtDOPDVOukANV5vm4O9lf+HYJyYC+Jkz4YChAdW0VwxqP/b5/DlgrM07NtCv9o2y0gWyDPTYL5J9iBm/VkGOPm23T/ytInFZyOSdFtunqnXVH0K3z7VYSKoJstDAh0DnObq6vmMSacm4P8Xl1I9gEL6TYXppwCBLMCPRQhALgbbAwBiY7PDwou2prX5fT9JQLybCtjzugjZ0dYb6a0V53THgYQrY0HcdOT0Np6kS9ARGvzf6C3f6fwFv7KTh3uWwoZAoah7XDfUshRae2f7tknHoC0jb+KRSA8CW4zDILAqJKNYCxwZ9d4r0whjEagHDhYoO+iGgiDDbDxmQEyNM0oEL2qF086UHYiWQTQXqWtBSpSCBYBFfbpkUf9v/hFQFZO2YnHbZtggI1yxoAUCF4ENOT4Vv35zXL51K31vIN7UxvcKiHXXR9qX5MnZolEIpFIJBIJFf8BTmY9WoT0SzMAAAAASUVORK5CYII=" },
-        "Probiótica":     { abbr: "PR", bg: "linear-gradient(135deg, #2563eb, #1d4ed8)", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAUVBMVEX///8KH+kAFukAAOhRWew/S+zh4/zBxfiIkfSgpvb29/6VmvSlrPbp6/3W2fvy8/5lcPDGyvl2f/G6vfchM+tsd/ETKOpIUu1dZ++CiPIzP+sVyiVgAAAELUlEQVR4nO2abXerIAzHZ8DWB9Qq1Np+/w969VblKXHgzt3O7uH/aptZ/BVIIKEfH0lJSUlJSUlJSb9bzY2vyvsfAbjksIpdfwogeysBJIAEkAASQAJIAP87QHdppahl27bdpwCzbSuvs+nl7NtkuWk7ZpU8B7YI1FSafn2ATtzetqDyp6xOATzYdswqll+bQs0/r+/JAEbekgDdzbCdf1L3Mwh8d7oAXBXLbIGqt4lwAGTu2ALL5RcBygwyV8CmCwYwAGKbDd3x644BSvfjb257H2DAbVnefvJCGqBuR9TnTPBqHYBeEqYZ8Mgx2AHg+fDHdHumehtAInO1PZviIlIDcNLnMguNCXBsy88BHIsNJsAntvVXAWBJLs7fWYkDzLbgxsMYsxA9gPnl01CL5wQWA6jWB5ht+a0YptzmhSkiIzkAAHxLqZWwViXcm9yzFattW7zMZzGTYAPAKIxnjTAHV8mHY2tm//ZuPAQVPgTcHmcnhKRJcLNGYE0OWoWRmkB8hMoEgNwL4avKcMHkJZzCnK9TAKzxn9dEemZ+uukm7Ss8EAwAfNwmPPixJk017rbhy1ADIIO6qMUmAQbUmdDObicA8M28uiFDwPARbgxv0QCQE6HTI/s+le5rPQfIevoEgBw0fxky6uSjd3QWGoj6PEAep/xtGgmBVXtCZM9YACDHzIvEg0OHdheaCfb/UKTTqweAx8uiPR3CFAkAL9Jp7wE8yVT/BQBOOr24AO8SAtV+rg0+F50BAHqBifMA9Brwp4AugerTANlIAsgIgGGPgtg1kDES4OkBPMiQ3bcuYrc4AiAvIfz9EP5JIqKQKyQVU3m216k4dD/WAC9iYiWyGVFpTu/HxH55AJBBiVsM4dtxp72xwPebAHiGR0tWIhPoeAkOAutIhk4bXrvhZz6lB4AYzmP/2MAK4lCKpY27tqVj6ggAOZabfQCrBGSDZyv0ZAEPPRA5hYkb4GYShMkuTLhja45V8HnIK80yqzSzejZeafYwh7mx8uV4sjRbxOU6u5V4mX9nfnGa3bdFU0m7OA1NgxjAXHI/hqK4cbdF0GDlubrXci7lnfI8j+gTUQ0Kt+lANiiY38yIKE3DWzT3iBZNxASYewHdJFs+ZxXepKJPl8cAw0Gbblx6s0abjkhPb9u4LxcYndIr7fRv0WI2KgsaNvLLDWartqB6Ae9FZbZqO07ZxvarTYDqifpU62eyesUVSgAq+i7F6pZ3hRtRS7N8yzZ2t7zx2+XAeGyr2r0v+Ognc88BBi+xZ9XLi1nfIRHm3cZiq8SJGwsHYEaoJ/W+smHZqzBTSiXqTe99qJH3fFzy0N9Lm2d56s7GA9gvra4BN1HVbFrWQ132p2+tEIDvVQJIAAkgASSABJAAfhzA+Q7J92t4rF9WfgQ3VZKSkpKSkpKSkn6x/gD6wy3fy202hgAAAABJRU5ErkJggg==" },
-        "DUX Nutrition":  { abbr: "DX", bg: "linear-gradient(135deg, #7c3aed, #5b21b6)", logo: "data:image/png;base64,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" },
-        "Growth Supplements": { abbr: "GR", bg: "linear-gradient(135deg, #0284c7, #1e40af)", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACWklEQVQ4jaVSS2tTURD+5pxzH6ZNmoRg21S0uFALtXVhF+JjI0jBjYq66UJFu+hCwZWg2xYX7gpu+itERO2yShVfCFZbG6gPIraaapM2yc19nDsu0vYm6kYc+GCGOYfvm28G+M+gjaQ0ehtm3y6xcnMi4c/nt3ClRiQlyLJAtgUoAXZqHCwXQpFKsL1/bzV15niFAODbqUtQ2W3xysPJYV1YPQEHWWgWIAIEAZLqVJoDuNqDQSHi+KS6OiZo9cY44qOXKd9z8GrwYWmMPMMGxLo4BqDX80YwGD6oPfZWle9NwXk8kw6XSmfhGTYgowEFNCVir+HqDDtBdzQxAZAgLaB0qQAo3c0VvZMgGuwJAUvkrd17LrrvZw+z4w4CUkf9gKBjUyoMXKBS7mHoNoKx2WaEEG32vOzK/BD51ruipeVBxM5gCtjs6C6oHV+e4XNmoA8Bmb/vh2AtOM+f3gpXa/1EMoyaTJD4Lm05opaHrreVJ+/3ElPTf6hwTXaml72Z3EkKVCcjUs/QEEmzTFoUhTc718Frbk/DSQBgEGRZppM/qTVWrG8lAkEAhpVrGTlfEmzoPnCQRpOBDLLNkjRTj4RhzjSyAwALBsHMzZ07VlP+XH4fAplo1k9gl7uqT6bH2fH7qXG1ACDDqsgm32VaD0BBhJqhmUDNJnhBPPT8Q9RwPHVtARBTH1X71jdaCMhrR45+1SuFJEIyIWUZUhQ3QFIWG2tIFCgpXxrb20ez03de8GKl7tzi4IWY/2o+zgFLkNhk+yPYD62B3mp86PSal1vg1NiVv7/7l/gF2rf3a90JGYYAAAAASUVORK5CYII=" },
-        "Adaptogen":      { abbr: "AD", bg: "linear-gradient(135deg, #d97706, #b45309)", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAwFBMVEUAAAD57iD/9iH/9CH88SD/+SJ7dhD//CKOhwCHgAAwLgZxbA//9yGZkhTp3x7/+iL06R/j2R3V1dWkpKRNSgp/ehBWUgtqZQ6gmRX//yNIRQnEvBm5sBiuphZcWAzVzBsREAI1MwfDuxkdGwSGgBEoJgWZkg0+OgAsKABoYwBFQxSmnxXi1wC9vLhxcnYXGSmrrLI5OkSbm6G8vMJhYWPPyoXQ0db9/f3h4eHGxsaqqqqdnZ2JiYk4ODm2trePj5BF/L9uAAABDUlEQVQ4je2Ra1eCQBCGZ2cXWESQhdCMIKjQyiiSLqCG//9fOaTl5Rw+9N33w77nzDxzOwtw1j90Eeh60AOwyIYAvdEpIBDRuATRJx+DZWjqOH+lMRKEnF5+DWQYHQE2hfpB3GLCASUEZ4P4ELgRTChw2zaYzFAoG5l7CCBjWhq1AzSdxmFKJTzc50dIk1Ntu4DLtIBiZPofQLUCHPGzQMj5reUo5RB99ws4aNzbBud8kJljdFODjkXO97da0oLhRMrJFKQpHx6luZV82gGz6Dl/eS2KNw/m5boq501Rl1VRNu87QLkfn1/Luq682vMh9/18UVXeclV1/813s2r89aIbyLJ4miRp0k2cdaoN20gT6261T1QAAAAASUVORK5CYII=" },
-        "FTW":            { abbr: "FT", bg: "linear-gradient(135deg, #4f46e5, #3730a3)", logo: "data:image/png;base64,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" }
+        "Integralmédica": { abbr: "IM", bg: "#0f766e", logo: "data:image/png;base64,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" },
+        "Dark Lab":       { abbr: "DL", bg: "#1e293b", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAJGVYSWZJSSoACAAAAAEAPAECAAkAAAAaAAAAAAAAAGltYWdlcnk0AAAnPYy6AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGzSURBVHgB7VbBUcMwEFzgw9N0ICogVICogFABpoN0QKiAEgI/fgkVhA4SKog7CPzyC3ej8/jskYkly3xgZ3Zkn+S71fl0NvDXcdRxnW2xfxILGQfDiLg/wBVxRhxjANgOAjQ3xBwJ0SUDbUIMEiCLFFDyDpGw6nrZU4RFBGYNMTGBt3AFymOGQGyIE1TqY7LAPsZyHSQg9ziayk5i0p8jAJkE3Cci+zJtwY49Nj52b8QzuE55j7BOVxCv5dlz4gtcHYzQAwbdsuLb7RPcq1uiJwxxDrebiQqai40D+AqtXLtCQujueKi6raxb+CaPES/Ad+2DkXGBRDCo1wOntpkFvrdq7RaJUB5RDjqWIBvhXM3xOEO9bzwgAUqnVtl0QR5icDvW4IenqI6TEVuG7h3SNp2GFCE3o3fil9zncK+B7euOPtZ9BDCMcnKBqsI/GusKuG6o8QxPR409hgw+flctc48i4lbGQmy9YeAK0aJ6ryxkiXo71sjww8foBGHgFF4Sb4g74qkIsDLPu+SP0Kt6ZoeBftsN6rveiphBfs3bBJTNJ//NwFqARaJf7xj06mr/KPENYyP58+Gwar0AAAAASUVORK5CYII=" },
+        "Vitafor":        { abbr: "VF", bg: "#0284c7", logo: "data:image/png;base64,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" },
+        "Max Titanium":   { abbr: "MT", bg: "#dc2626", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAkFBMVEX///8AAADNGB5QUFCysrL29vYxMTHCwsK4uLgQEBDyyMn0ztDw8PDVVljMDRX5+fnQJSrLAABzc3NbW1upqamgoKAVFRWGhoYaGhrb29vh4eHIyMglJSU5OTnLAAhhYWGUlJRCQkLUREjdc3bdbXDjgYTRMzf+4OHmkpR8fHzqnqDwtLbxvb9JSUn66OjsqqyYHTL+AAADvElEQVR4nO2a6XKqQBCFBxEXJCCKUcDdJJjkSt7/7S47Ac5gKKdJpWq+f2IqfeyZ6W1gTCKRSCQSiUTy99CfCi6/IsB6ss0UW/8VAWxmDxL2Lz0Z9Hx1pJTctNd9bN98C4YKYCjavjOtWXCCNzMSYF+NXQ8CtPeGha32EbnAHLAVsi9awAGYWFuRC8xPb9ODAAeZ2Hj/7P0T1CZagAdXWVmyiznzsX2xAsYcI/7sYnEcIFbAgmPk5rEJ5yuhAri/Ullp2z4EaHgLROx4vhEsYMQ1w0cKkAKkAClACpACKAWMUBWo9ijgHdUHbu3zhFKA0bS/qj9zNCPGohCwYOu6/ZFXF3BaJiwMCgGWV9+WRwa8krqGRECjG9K4AqYCXAAEGNWD4DCuAGVNIqDaK92MFgEjl0SAd6o6gC9AOT4uYKdMv6G8x2drUn5eskTA9LnewWd4DyvwxxUSn2rlw8SANfYd3CdHx7YnGtEh4/nxXfAjPO4uWAiJh3fhdpBRG92HfTiqytj2YN+6tQgQmhs54FFVjioiJ7ViPLcKSGIVKbwjWOwC4oPAG1WViEjLLSzvCtiS7gLeGO07R0L7Wr0kRmwez0lc4CC1AV1O4ieBKmQ56d4RLFxAdBR9FINOSMH4cWOhXhKkjyw0rFx6aIS6fFyA9TKY54TpIxSDpj47IhcISMtBdlU1sL+yJ8jQmr1aaBF2nXaBMWkyZpdUgXnW/OQJ3IHa5zyAwalTWjZQibMKz2aiQOfX4cowPNv4JqFbWoYXJcbXPrkstPjh/6Zd7cFe91GR3C0noduII4tdYGMPp0zC+DrtDOPDVOukANV5vm4O9lf+HYJyYC+Jkz4YChAdW0VwxqP/b5/DlgrM07NtCv9o2y0gWyDPTYL5J9iBm/VkGOPm23T/ytInFZyOSdFtunqnXVH0K3z7VYSKoJstDAh0DnObq6vmMSacm4P8Xl1I9gEL6TYXppwCBLMCPRQhALgbbAwBiY7PDwou2prX5fT9JQLybCtjzugjZ0dYb6a0V53THgYQrY0HcdOT0Np6kS9ARGvzf6C3f6fwFv7KTh3uWwoZAoah7XDfUshRae2f7tknHoC0jb+KRSA8CW4zDILAqJKNYCxwZ9d4r0whjEagHDhYoO+iGgiDDbDxmQEyNM0oEL2qF086UHYiWQTQXqWtBSpSCBYBFfbpkUf9v/hFQFZO2YnHbZtggI1yxoAUCF4ENOT4Vv35zXL51K31vIN7UxvcKiHXXR9qX5MnZolEIpFIJBIJFf8BTmY9WoT0SzMAAAAASUVORK5CYII=" },
+        "Probiótica":     { abbr: "PR", bg: "#2563eb", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAUVBMVEX///8KH+kAFukAAOhRWew/S+zh4/zBxfiIkfSgpvb29/6VmvSlrPbp6/3W2fvy8/5lcPDGyvl2f/G6vfchM+tsd/ETKOpIUu1dZ++CiPIzP+sVyiVgAAAELUlEQVR4nO2abXerIAzHZ8DWB9Qq1Np+/w969VblKXHgzt3O7uH/aptZ/BVIIKEfH0lJSUlJSUlJSb9bzY2vyvsfAbjksIpdfwogeysBJIAEkAASQAJIAP87QHdppahl27bdpwCzbSuvs+nl7NtkuWk7ZpU8B7YI1FSafn2ATtzetqDyp6xOATzYdswqll+bQs0/r+/JAEbekgDdzbCdf1L3Mwh8d7oAXBXLbIGqt4lwAGTu2ALL5RcBygwyV8CmCwYwAGKbDd3x644BSvfjb257H2DAbVnefvJCGqBuR9TnTPBqHYBeEqYZ8Mgx2AHg+fDHdHumehtAInO1PZviIlIDcNLnMguNCXBsy88BHIsNJsAntvVXAWBJLs7fWYkDzLbgxsMYsxA9gPnl01CL5wQWA6jWB5ht+a0YptzmhSkiIzkAAHxLqZWwViXcm9yzFattW7zMZzGTYAPAKIxnjTAHV8mHY2tm//ZuPAQVPgTcHmcnhKRJcLNGYE0OWoWRmkB8hMoEgNwL4avKcMHkJZzCnK9TAKzxn9dEemZ+uukm7Ss8EAwAfNwmPPixJk017rbhy1ADIIO6qMUmAQbUmdDObicA8M28uiFDwPARbgxv0QCQE6HTI/s+le5rPQfIevoEgBw0fxky6uSjd3QWGoj6PEAep/xtGgmBVXtCZM9YACDHzIvEg0OHdheaCfb/UKTTqweAx8uiPR3CFAkAL9Jp7wE8yVT/BQBOOr24AO8SAtV+rg0+F50BAHqBifMA9Brwp4AugerTANlIAsgIgGGPgtg1kDES4OkBPMiQ3bcuYrc4AiAvIfz9EP5JIqKQKyQVU3m216k4dD/WAC9iYiWyGVFpTu/HxH55AJBBiVsM4dtxp72xwPebAHiGR0tWIhPoeAkOAutIhk4bXrvhZz6lB4AYzmP/2MAK4lCKpY27tqVj6ggAOZabfQCrBGSDZyv0ZAEPPRA5hYkb4GYShMkuTLhja45V8HnIK80yqzSzejZeafYwh7mx8uV4sjRbxOU6u5V4mX9nfnGa3bdFU0m7OA1NgxjAXHI/hqK4cbdF0GDlubrXci7lnfI8j+gTUQ0Kt+lANiiY38yIKE3DWzT3iBZNxASYewHdJFs+ZxXepKJPl8cAw0Gbblx6s0abjkhPb9u4LxcYndIr7fRv0WI2KgsaNvLLDWartqB6Ae9FZbZqO07ZxvarTYDqifpU62eyesUVSgAq+i7F6pZ3hRtRS7N8yzZ2t7zx2+XAeGyr2r0v+Ognc88BBi+xZ9XLi1nfIRHm3cZiq8SJGwsHYEaoJ/W+smHZqzBTSiXqTe99qJH3fFzy0N9Lm2d56s7GA9gvra4BN1HVbFrWQ132p2+tEIDvVQJIAAkgASSABJAAfhzA+Q7J92t4rF9WfgQ3VZKSkpKSkpKSkn6x/gD6wy3fy202hgAAAABJRU5ErkJggg==" },
+        "DUX Nutrition":  { abbr: "DX", bg: "#7c3aed", logo: "data:image/png;base64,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" },
+        "Growth Supplements": { abbr: "GR", bg: "#1d4ed8", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACWklEQVQ4jaVSS2tTURD+5pxzH6ZNmoRg21S0uFALtXVhF+JjI0jBjYq66UJFu+hCwZWg2xYX7gpu+itERO2yShVfCFZbG6gPIraaapM2yc19nDsu0vYm6kYc+GCGOYfvm28G+M+gjaQ0ehtm3y6xcnMi4c/nt3ClRiQlyLJAtgUoAXZqHCwXQpFKsL1/bzV15niFAODbqUtQ2W3xysPJYV1YPQEHWWgWIAIEAZLqVJoDuNqDQSHi+KS6OiZo9cY44qOXKd9z8GrwYWmMPMMGxLo4BqDX80YwGD6oPfZWle9NwXk8kw6XSmfhGTYgowEFNCVir+HqDDtBdzQxAZAgLaB0qQAo3c0VvZMgGuwJAUvkrd17LrrvZw+z4w4CUkf9gKBjUyoMXKBS7mHoNoKx2WaEEG32vOzK/BD51ruipeVBxM5gCtjs6C6oHV+e4XNmoA8Bmb/vh2AtOM+f3gpXa/1EMoyaTJD4Lm05opaHrreVJ+/3ElPTf6hwTXaml72Z3EkKVCcjUs/QEEmzTFoUhTc718Frbk/DSQBgEGRZppM/qTVWrG8lAkEAhpVrGTlfEmzoPnCQRpOBDLLNkjRTj4RhzjSyAwALBsHMzZ07VlP+XH4fAplo1k9gl7uqT6bH2fH7qXG1ACDDqsgm32VaD0BBhJqhmUDNJnhBPPT8Q9RwPHVtARBTH1X71jdaCMhrR45+1SuFJEIyIWUZUhQ3QFIWG2tIFCgpXxrb20ez03de8GKl7tzi4IWY/2o+zgFLkNhk+yPYD62B3mp86PSal1vg1NiVv7/7l/gF2rf3a90JGYYAAAAASUVORK5CYII=" },
+        "Adaptogen":      { abbr: "AD", bg: "#d97706", logo: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAwFBMVEUAAAD57iD/9iH/9CH88SD/+SJ7dhD//CKOhwCHgAAwLgZxbA//9yGZkhTp3x7/+iL06R/j2R3V1dWkpKRNSgp/ehBWUgtqZQ6gmRX//yNIRQnEvBm5sBiuphZcWAzVzBsREAI1MwfDuxkdGwSGgBEoJgWZkg0+OgAsKABoYwBFQxSmnxXi1wC9vLhxcnYXGSmrrLI5OkSbm6G8vMJhYWPPyoXQ0db9/f3h4eHGxsaqqqqdnZ2JiYk4ODm2trePj5BF/L9uAAABDUlEQVQ4je2Ra1eCQBCGZ2cXWESQhdCMIKjQyiiSLqCG//9fOaTl5Rw+9N33w77nzDxzOwtw1j90Eeh60AOwyIYAvdEpIBDRuATRJx+DZWjqOH+lMRKEnF5+DWQYHQE2hfpB3GLCASUEZ4P4ELgRTChw2zaYzFAoG5l7CCBjWhq1AzSdxmFKJTzc50dIk1Ntu4DLtIBiZPofQLUCHPGzQMj5reUo5RB99ws4aNzbBud8kJljdFODjkXO97da0oLhRMrJFKQpHx6luZV82gGz6Dl/eS2KNw/m5boq501Rl1VRNu87QLkfn1/Luq682vMh9/18UVXeclV1/813s2r89aIbyLJ4miRp0k2cdaoN20gT6261T1QAAAAASUVORK5CYII=" },
+        "FTW":            { abbr: "FT", bg: "#4f46e5", logo: "data:image/png;base64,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" }
       };
 
       function getBrandBadge(brand) {
-        const meta = BRAND_STYLE[brand] || { abbr: String(brand || "WH").slice(0, 2).toUpperCase(), bg: "linear-gradient(135deg, #475569, #334155)" };
+        const meta = BRAND_STYLE[brand] || { abbr: String(brand || "WH").slice(0, 2).toUpperCase(), bg: "#475569" };
         if (meta.logo) {
           return '<div class="brand-avatar" title="' + escapeHtml(brand) + '"><img class="brand-logo-img" src="' + meta.logo + '" alt="' + escapeHtml(brand) + '"></div>';
         }
         return '<div class="brand-avatar fallback" style="background:' + meta.bg + '">' + escapeHtml(meta.abbr) + "</div>";
       }
 
-      function getStoreTag(store) {
-        if (store === "Amazon") {
-          return '<span class="store-tag store-amazon">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 17c4 3 12 3 16 0"/><path d="M18 14l2 3-3 1"/></svg>' +
-            "Amazon</span>";
-        }
-        return '<span class="store-tag store-ml">' +
-          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 11l5-5 5 5"/><path d="M4 14h16v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5z"/></svg>' +
-          "Mercado Livre</span>";
+      function storeDotHtml(store) {
+        const color = store === "Amazon" ? "var(--amz-dot)" : "var(--ml-dot)";
+        return '<span><span class="store-dot" style="background:' + color + ';"></span>' + escapeHtml(store) + "</span>";
       }
 
-      function renderMeta() {
-        document.getElementById("meta-date").textContent = "Atualizado em " + (data.updatedLabel || "-");
-        document.getElementById("filter-note").textContent = data.filterNote || "";
-        document.getElementById("excluded-list").innerHTML = (data.excludedExamples || []).map((ex) =>
-          '<div class="excluded-item"><strong>' + escapeHtml(ex.name) + '</strong><br><span style="color:var(--subtle);">' + escapeHtml(ex.reason) + "</span></div>"
-        ).join("");
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById("toast-msg");
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add("visible");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("visible"), 3200);
-      }
-
-      renderMeta();
+      document.getElementById("meta-date").textContent =
+        "100% Concentrado · Amazon & Mercado Livre · " + (data.updatedLabel || "-");
+      document.getElementById("filter-note").textContent = data.filterNote || "";
+      document.getElementById("excluded-list").innerHTML = (data.excludedExamples || []).map((ex) =>
+        '<div class="excluded-item"><strong>' + escapeHtml(ex.name) + '</strong><br><span style="color:var(--subtle);">' + escapeHtml(ex.reason) + "</span></div>"
+      ).join("");
 
       function applyTheme(isDark) {
         document.body.classList.toggle("dark", isDark);
-        document.getElementById("theme-label").textContent = isDark ? "Modo claro" : "Modo escuro";
         document.getElementById("theme-icon").innerHTML = isDark
-          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       }
 
-      const savedTheme = localStorage.getItem("whey-monitor-theme");
-      applyTheme(savedTheme === "dark");
-
+      applyTheme(localStorage.getItem("whey-monitor-theme") === "dark");
       document.getElementById("theme-toggle").addEventListener("click", () => {
         const nextDark = !document.body.classList.contains("dark");
         localStorage.setItem("whey-monitor-theme", nextDark ? "dark" : "light");
         applyTheme(nextDark);
       });
+
+      function showToast(msg) {
+        const el = document.getElementById("toast-msg");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("visible");
+        setTimeout(() => el.classList.remove("visible"), 3000);
+      }
 
       function getFiltered() {
         const q = state.search.trim().toLowerCase();
@@ -1223,140 +930,98 @@
         return filtered;
       }
 
-      function renderPodium(items, daily) {
-        const grid = document.getElementById("podium-grid");
-        const top3 = items.slice(0, 3);
-        if (!top3.length) {
-          grid.innerHTML = "";
-          return;
-        }
-        const labels = ["1º Melhor Custo", "2º Vice-Líder", "3º Top 3"];
-        grid.innerHTML = top3.map((p, idx) => {
-          const days = Math.max(1, Math.round(p.totalProteinG / daily));
-          const monthly = p.pricePerGProtein * daily * 30;
-          const pctW = Math.min(100, Math.max(40, p.proteinPct));
-          const pixTag = p.priceType === "Pix" ? '<span class="pix-pill">Pix</span>' : "";
-          const warnTag = p.hasWarning && p.warningText
-            ? '<span class="mini-tag mini-warn">&#9888; ' + escapeHtml(p.warningText) + "</span>"
-            : '<span class="mini-tag mini-ok">' + escapeHtml(p.deliveryLabel) + "</span>";
-
-          return '<article class="podium-card podium-' + (idx + 1) + '">' +
-            '<div>' +
-              '<div class="podium-top">' +
-                '<span class="medal-pill medal-' + (idx + 1) + '">' + labels[idx] + "</span>" +
-                getStoreTag(p.store) +
-              "</div>" +
-              '<div class="podium-ident" style="margin-top:12px;">' +
-                getBrandBadge(p.brand) +
-                "<div>" +
-                  '<div class="prod-title">' + escapeHtml(p.brand + " — " + p.flavor) + "</div>" +
-                  '<div class="prod-sub">' + escapeHtml(p.name + " • " + p.packaging) + "</div>" +
-                "</div>" +
-              "</div>" +
-            "</div>" +
-            '<div class="podium-metrics">' +
-              "<div>" +
-                '<div class="sub-metric">Custo proteína</div>' +
-                '<div class="podium-prot">' + brl3.format(p.pricePerGProtein) + "/g</div>" +
-              "</div>" +
-              '<div class="podium-price-col">' +
-                '<div class="price-main">' + brl.format(p.price) + pixTag + "</div>" +
-                '<div class="sub-metric">' + brl.format(p.pricePerKg) + "/kg</div>" +
-              "</div>" +
-            "</div>" +
-            "<div>" +
-              '<div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700;">' +
-                "<span>Pureza: " + p.proteinPct.toFixed(1).replace(".", ",") + "% (" + p.proteinPerServingG + "g/" + p.servingG + "g)</span>" +
-                "<span>~" + days + " dias (" + brl.format(monthly) + "/mês)</span>" +
-              "</div>" +
-              '<div class="pct-bar-bg" style="width:100%;"><div class="pct-bar-fill" style="width:' + pctW + '%"></div></div>' +
-              '<div class="tag-row" style="margin-top:8px;">' +
-                '<span class="mini-tag ' + (p.officialSeller ? "mini-ok" : "") + '">' + escapeHtml(p.seller) + (p.officialSeller ? " ✓" : "") + "</span>" +
-                warnTag +
-              "</div>" +
-            "</div>" +
-            '<a class="cta-btn full-width" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Ver na loja &#8599;</a>' +
-          "</article>";
-        }).join("");
-      }
-
-      function renderKPIs(items) {
-        const grid = document.getElementById("kpi-grid");
-        if (!items.length) {
-          grid.innerHTML = "";
-          return;
-        }
+      function renderSummary(items) {
+        const strip = document.getElementById("summary-strip");
         const byProt = [...items].sort((a, b) => a.pricePerGProtein - b.pricePerGProtein);
         const bestProt = byProt[0];
         const bestClean = byProt.find((p) => !p.hasWarning) || bestProt;
-        const bestKg = [...items].sort((a, b) => a.pricePerKg - b.pricePerKg)[0];
-        const amzCount = items.filter((p) => p.store === "Amazon").length;
-        const mlCount = items.filter((p) => p.store === "Mercado Livre").length;
 
-        grid.innerHTML = [
-          '<div class="kpi-card">' +
-            '<div class="kpi-label">Menor R$/g de proteína</div>' +
-            '<div class="kpi-value accent">' + brl3.format(bestProt.pricePerGProtein) + "/g</div>" +
-            '<div class="kpi-meta">' + escapeHtml(bestProt.brand + " " + bestProt.flavor + " • " + bestProt.store) + "</div>" +
-            '<a class="kpi-link" href="' + escapeHtml(bestProt.url) + '" target="_blank" rel="noopener noreferrer">Abrir oferta &#8599;</a>' +
-          "</div>",
-          '<div class="kpi-card">' +
-            '<div class="kpi-label">Melhor sem alertas / entrega rápida</div>' +
-            '<div class="kpi-value accent">' + brl3.format(bestClean.pricePerGProtein) + "/g</div>" +
-            '<div class="kpi-meta">' + escapeHtml(bestClean.brand + " " + bestClean.flavor + " • " + bestClean.store) + "</div>" +
-            '<a class="kpi-link" href="' + escapeHtml(bestClean.url) + '" target="_blank" rel="noopener noreferrer">Abrir oferta &#8599;</a>' +
-          "</div>",
-          '<div class="kpi-card">' +
-            '<div class="kpi-label">Menor preço por quilo</div>' +
-            '<div class="kpi-value">' + brl.format(bestKg.pricePerKg) + "/kg</div>" +
-            '<div class="kpi-meta">' + escapeHtml(bestKg.brand + " " + bestKg.flavor + " (" + brl.format(bestKg.price) + ")") + "</div>" +
-            '<a class="kpi-link" href="' + escapeHtml(bestKg.url) + '" target="_blank" rel="noopener noreferrer">Abrir oferta &#8599;</a>' +
-          "</div>",
-          '<div class="kpi-card">' +
-            '<div class="kpi-label">Ofertas exibidas</div>' +
-            '<div class="kpi-value">' + items.length + " produtos</div>" +
-            '<div class="kpi-meta">' + amzCount + " na Amazon • " + mlCount + " no Mercado Livre</div>" +
-            '<div class="sub-metric" style="margin-top:2px;">Filtro 100% concentrado ativo</div>' +
-          "</div>"
-        ].join("");
+        const cell1 = bestProt
+          ? '<div class="summary-cell">' +
+              '<div class="summary-label">Menor custo / g proteína</div>' +
+              '<div class="summary-main">' +
+                '<div class="summary-val best">' + brl3.format(bestProt.pricePerGProtein) + '<span style="font-size:0.85rem;font-weight:500;color:var(--subtle)">/g</span></div>' +
+                '<a class="summary-link" href="' + escapeHtml(bestProt.url) + '" target="_blank" rel="noopener noreferrer">Abrir &#8599;</a>' +
+              "</div>" +
+              '<div class="summary-meta">' + escapeHtml(bestProt.brand + " " + bestProt.flavor + " · " + bestProt.packaging + " · " + bestProt.store) + "</div>" +
+            "</div>"
+          : '<div class="summary-cell"><div class="summary-label">Menor custo / g</div><div class="summary-val">—</div></div>';
+
+        const cell2 = bestClean
+          ? '<div class="summary-cell">' +
+              '<div class="summary-label">Melhor sem alertas</div>' +
+              '<div class="summary-main">' +
+                '<div class="summary-val">' + brl3.format(bestClean.pricePerGProtein) + '<span style="font-size:0.85rem;font-weight:500;color:var(--subtle)">/g</span></div>' +
+                '<a class="summary-link" href="' + escapeHtml(bestClean.url) + '" target="_blank" rel="noopener noreferrer">Abrir &#8599;</a>' +
+              "</div>" +
+              '<div class="summary-meta">' + escapeHtml(bestClean.brand + " " + bestClean.flavor + " · " + bestClean.packaging + " · " + bestClean.store) + "</div>" +
+            "</div>"
+          : '<div class="summary-cell"><div class="summary-label">Melhor sem alertas</div><div class="summary-val">—</div></div>';
+
+        const d = state.dailyProteinG;
+        const cell3 = '<div class="summary-cell">' +
+          '<div class="summary-label">Consumo diário de proteína</div>' +
+          '<div class="daily-row">' +
+            [21, 30, 42, 50].map((v) =>
+              '<button type="button" class="preset-btn ' + (d === v ? "active" : "") + '" data-daily="' + v + '">' + v + "g</button>"
+            ).join("") +
+            '<input id="daily-protein" class="daily-input" type="number" min="5" max="250" step="1" value="' + d + '" aria-label="Gramas por dia">' +
+            '<span style="font-size:0.78rem;color:var(--subtle);">g/dia</span>' +
+          "</div>" +
+          '<div class="summary-meta">Calcula dias de duração e custo mensal abaixo</div>' +
+        "</div>";
+
+        strip.innerHTML = cell1 + cell2 + cell3;
+
+        strip.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.dailyProteinG = Number(btn.dataset.daily);
+            renderResults();
+          });
+        });
+        const di = document.getElementById("daily-protein");
+        if (di) {
+          di.addEventListener("input", (e) => {
+            const val = Number(e.target.value);
+            if (val >= 5 && val <= 250) {
+              state.dailyProteinG = val;
+              renderTableAndCards(getFiltered());
+              strip.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.daily) === val));
+            }
+          });
+        }
       }
 
       function renderChart(items) {
-        const sec = document.getElementById("chart-section");
+        const panel = document.getElementById("chart-panel");
         const list = document.getElementById("chart-list");
-        const top8 = [...items].sort((a, b) => a.pricePerGProtein - b.pricePerGProtein).slice(0, 8);
-        if (!top8.length) {
-          sec.style.display = "none";
+        if (!state.showChart || !items.length) {
+          panel.style.display = "none";
           return;
         }
-        sec.style.display = "block";
+        panel.style.display = "block";
+        const top8 = [...items].sort((a, b) => a.pricePerGProtein - b.pricePerGProtein).slice(0, 8);
         const maxVal = Math.max(...top8.map((p) => p.pricePerGProtein * 100), 1);
 
         list.innerHTML = top8.map((p, idx) => {
           const per100 = p.pricePerGProtein * 100;
           const pct = Math.max(18, Math.round((per100 / maxVal) * 100));
-          const barBg = idx === 0
-            ? "var(--top1-bar)"
-            : (p.store === "Amazon" ? "var(--amz-bar)" : "var(--ml-bar)");
-          const shortStore = p.store === "Amazon" ? "AMZ" : "ML";
           return '<a class="chart-row" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">' +
-            '<div class="chart-name">' +
-              '<span class="mini-tag" style="padding:1px 6px;">' + shortStore + "</span>" +
-              '<span style="overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(p.brand + " " + p.flavor + " (" + p.packaging + ")") + "</span>" +
-            "</div>" +
-            '<div class="chart-track"><div class="chart-fill" style="width:' + pct + "%; background:" + barBg + ';"></div></div>' +
-            '<div class="chart-val">' + brl.format(per100) + ' <span class="sub-metric">/100g</span></div>' +
+            '<div class="chart-name">' + escapeHtml(p.brand + " " + p.flavor + " (" + (p.store === "Amazon" ? "AMZ" : "ML") + ")") + "</div>" +
+            '<div class="chart-track"><div class="chart-fill ' + (idx === 0 ? "best" : "") + '" style="width:' + pct + '%;"></div></div>' +
+            '<div class="chart-val">' + brl.format(per100) + ' <span style="color:var(--subtle);font-weight:400;">/100g</span></div>' +
           "</a>";
         }).join("");
       }
 
-      function renderResults() {
-        const items = getFiltered();
+      function renderTableAndCards(items) {
         const daily = Math.max(5, Number(state.dailyProteinG) || 30);
+        const amzCount = items.filter((p) => p.store === "Amazon").length;
+        const mlCount = items.filter((p) => p.store === "Mercado Livre").length;
 
-        renderPodium(items, daily);
-        renderKPIs(items);
-        renderChart(items);
+        document.getElementById("results-meta").innerHTML =
+          "<span>" + items.length + " ofertas (" + amzCount + " Amazon · " + mlCount + " Mercado Livre)</span>" +
+          "<span>Base: " + daily + "g de proteína/dia</span>";
 
         const tableView = document.getElementById("table-view");
         const tbody = document.getElementById("table-body");
@@ -1376,60 +1041,51 @@
           cardsGrid.style.display = "none";
           tbody.innerHTML = items.map((p, idx) => {
             const rank = idx + 1;
-            const rankCls = rank === 1 ? "rank-badge rank-1" : (rank <= 3 ? "rank-badge rank-2" : "rank-badge");
-            const pctW = Math.min(100, Math.max(40, p.proteinPct));
             const days = Math.max(1, Math.round(p.totalProteinG / daily));
-            const monthlyCost = p.pricePerGProtein * daily * 30;
-            const per100g = p.pricePerGProtein * 100;
-
-            const sellerTag = '<span class="mini-tag ' + (p.officialSeller ? "mini-ok" : "") + '">' + escapeHtml(p.seller) + (p.officialSeller ? " ✓" : "") + "</span>";
-            const fulfTag = '<span class="mini-tag">' + escapeHtml(p.deliveryLabel || p.fulfillment) + "</span>";
-            const warnTag = p.hasWarning && p.warningText
-              ? '<span class="mini-tag mini-warn">&#9888; ' + escapeHtml(p.warningText) + "</span>"
-              : "";
-            const pixHtml = p.priceType === "Pix" ? '<span class="pix-pill">Pix</span>' : "";
-            const instHtml = p.installmentPrice && p.installmentPrice > p.price + 0.05
-              ? '<div class="sub-metric">Parcelado: ' + brl.format(p.installmentPrice) + "</div>"
+            const monthly = p.pricePerGProtein * daily * 30;
+            const pixHtml = p.priceType === "Pix" ? '<span class="pix-label">Pix</span>' : "";
+            const warnHtml = p.hasWarning && p.warningText
+              ? '<div class="warn-note">' + escapeHtml(p.warningText) + "</div>"
               : "";
 
             return "<tr>" +
-              '<td><span class="' + rankCls + '">#' + rank + "</span></td>" +
+              '<td><span class="rank-num ' + (rank === 1 ? "top1" : "") + '">' + rank + "</span></td>" +
               "<td>" +
                 '<div class="prod-cell">' +
                   getBrandBadge(p.brand) +
                   "<div>" +
-                    getStoreTag(p.store) +
-                    '<div class="prod-title" style="margin-top:4px;">' + escapeHtml(p.brand + " — " + p.name) + "</div>" +
-                    '<div class="prod-sub">' + escapeHtml(p.flavor + " • " + p.packaging) + "</div>" +
-                    '<div class="tag-row">' + sellerTag + fulfTag + warnTag + "</div>" +
+                    '<div class="prod-title">' + escapeHtml(p.brand + " · " + p.flavor) + "</div>" +
+                    '<div class="prod-meta">' +
+                      "<span>" + escapeHtml(p.packaging) + "</span><span>·</span>" +
+                      storeDotHtml(p.store) + "<span>·</span>" +
+                      "<span>" + escapeHtml(p.seller) + "</span>" +
+                    "</div>" +
+                    warnHtml +
                   "</div>" +
                 "</div>" +
               "</td>" +
               "<td>" +
-                "<strong>" + p.proteinPct.toFixed(1).replace(".", ",") + "%</strong>" +
-                '<div class="pct-bar-bg"><div class="pct-bar-fill" style="width:' + pctW + '%"></div></div>' +
-                '<div class="sub-metric">' + p.proteinPerServingG + "g / " + p.servingG + "g dose</div>" +
-                '<div class="sub-metric">' + intFmt.format(p.totalProteinG) + "g prot. total</div>" +
+                '<div class="metric-strong" style="font-size:0.88rem;">' + p.proteinPct.toFixed(0) + "%</div>" +
+                '<div class="metric-sub">' + p.proteinPerServingG + "g / " + p.servingG + "g</div>" +
               "</td>" +
               "<td>" +
-                '<div class="prot-cost">' + brl3.format(p.pricePerGProtein) + "/g</div>" +
-                '<div class="sub-metric">' + brl.format(per100g) + " / 100g prot.</div>" +
+                '<div class="metric-strong ' + (rank === 1 ? "best" : "") + '">' + brl3.format(p.pricePerGProtein) + "/g</div>" +
+                '<div class="metric-sub">' + brl.format(p.pricePerGProtein * 100) + "/100g</div>" +
               "</td>" +
               "<td>" +
-                '<div class="price-main">' + brl.format(p.price) + pixHtml + "</div>" +
-                '<div class="sub-metric">' + brl.format(p.pricePerKg) + "/kg</div>" +
-                instHtml +
+                '<div class="metric-strong">' + brl.format(p.price) + pixHtml + "</div>" +
+                '<div class="metric-sub">' + brl.format(p.pricePerKg) + "/kg</div>" +
               "</td>" +
               "<td>" +
-                "<div><strong>~" + days + " dias</strong></div>" +
-                '<div class="sub-metric">' + brl.format(monthlyCost) + "/mês</div>" +
+                '<div class="metric-strong" style="font-size:0.88rem;">~' + days + " dias</div>" +
+                '<div class="metric-sub">' + brl.format(monthly) + "/mês</div>" +
               "</td>" +
               "<td>" +
-                '<div><strong>&#9733; ' + p.rating.toFixed(1).replace(".", ",") + '</strong> <span class="sub-metric">(' + intFmt.format(p.reviews) + ")</span></div>" +
-                '<div class="sub-metric">' + escapeHtml(p.salesLabel) + "</div>" +
+                '<div class="metric-strong" style="font-size:0.88rem;">&#9733; ' + p.rating.toFixed(1).replace(".", ",") + ' <span style="font-weight:400;color:var(--subtle);">(' + intFmt.format(p.reviews) + ")</span></div>" +
+                '<div class="metric-sub">' + escapeHtml(p.salesLabel) + "</div>" +
               "</td>" +
-              "<td>" +
-                '<a class="cta-btn" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Ver na loja &#8599;</a>' +
+              '<td style="text-align:right;">' +
+                '<a class="cta-btn" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Ver oferta &#8599;</a>' +
               "</td>" +
             "</tr>";
           }).join("");
@@ -1438,58 +1094,53 @@
           cardsGrid.style.display = "grid";
           cardsGrid.innerHTML = items.map((p, idx) => {
             const rank = idx + 1;
-            const rankCls = rank === 1 ? "rank-badge rank-1" : (rank <= 3 ? "rank-badge rank-2" : "rank-badge");
-            const pctW = Math.min(100, Math.max(40, p.proteinPct));
             const days = Math.max(1, Math.round(p.totalProteinG / daily));
-            const monthlyCost = p.pricePerGProtein * daily * 30;
-            const pixHtml = p.priceType === "Pix" ? '<span class="pix-pill">Pix</span>' : "";
-            const warnTag = p.hasWarning && p.warningText
-              ? '<span class="mini-tag mini-warn">&#9888; ' + escapeHtml(p.warningText) + "</span>"
+            const monthly = p.pricePerGProtein * daily * 30;
+            const pixHtml = p.priceType === "Pix" ? '<span class="pix-label">Pix</span>' : "";
+            const warnHtml = p.hasWarning && p.warningText
+              ? '<div class="warn-note">' + escapeHtml(p.warningText) + "</div>"
               : "";
 
             return '<article class="product-card">' +
               "<div>" +
-                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
-                  '<span class="' + rankCls + '">#' + rank + "</span>" +
-                  getStoreTag(p.store) +
+                '<div class="card-top">' +
+                  '<span class="rank-num ' + (rank === 1 ? "top1" : "") + '">#' + rank + "</span>" +
+                  storeDotHtml(p.store) +
                 "</div>" +
-                '<div class="podium-ident" style="margin-top:12px;">' +
+                '<div class="prod-cell" style="margin-top:12px;">' +
                   getBrandBadge(p.brand) +
                   "<div>" +
-                    '<div class="prod-title">' + escapeHtml(p.brand + " — " + p.flavor) + "</div>" +
-                    '<div class="prod-sub">' + escapeHtml(p.name + " • " + p.packaging) + "</div>" +
+                    '<div class="prod-title">' + escapeHtml(p.brand + " · " + p.flavor) + "</div>" +
+                    '<div class="prod-meta">' + escapeHtml(p.packaging + " · " + p.seller) + "</div>" +
                   "</div>" +
                 "</div>" +
+                warnHtml +
               "</div>" +
-              '<div class="card-metrics-grid">' +
+              '<div class="card-nums">' +
                 "<div>" +
-                  '<div class="sub-metric">Custo proteína</div>' +
-                  '<div class="prot-cost">' + brl3.format(p.pricePerGProtein) + "/g</div>" +
-                  '<div class="sub-metric">' + brl.format(p.pricePerGProtein * 100) + "/100g</div>" +
+                  '<div class="metric-sub">Proteína</div>' +
+                  '<div class="metric-strong ' + (rank === 1 ? "best" : "") + '">' + brl3.format(p.pricePerGProtein) + "/g</div>" +
                 "</div>" +
                 '<div style="text-align:right;">' +
-                  '<div class="sub-metric">Preço atual</div>' +
-                  '<div class="price-main">' + brl.format(p.price) + pixHtml + "</div>" +
-                  '<div class="sub-metric">' + brl.format(p.pricePerKg) + "/kg</div>" +
+                  '<div class="metric-sub">' + brl.format(p.pricePerKg) + "/kg</div>" +
+                  '<div class="metric-strong">' + brl.format(p.price) + pixHtml + "</div>" +
                 "</div>" +
               "</div>" +
-              "<div>" +
-                '<div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700;">' +
-                  "<span>Pureza: " + p.proteinPct.toFixed(1).replace(".", ",") + "% (" + p.proteinPerServingG + "g/" + p.servingG + "g)</span>" +
-                  "<span>&#9733; " + p.rating.toFixed(1).replace(".", ",") + " (" + intFmt.format(p.reviews) + ")</span>" +
-                "</div>" +
-                '<div class="pct-bar-bg" style="width:100%;"><div class="pct-bar-fill" style="width:' + pctW + '%"></div></div>' +
-                '<div class="sub-metric">Rendimento: ~' + days + " dias (" + brl.format(monthlyCost) + "/mês) • " + escapeHtml(p.salesLabel) + "</div>" +
-                '<div class="tag-row">' +
-                  '<span class="mini-tag ' + (p.officialSeller ? "mini-ok" : "") + '">' + escapeHtml(p.seller) + (p.officialSeller ? " ✓" : "") + "</span>" +
-                  '<span class="mini-tag">' + escapeHtml(p.deliveryLabel) + "</span>" +
-                  warnTag +
-                "</div>" +
+              '<div class="metric-sub" style="display:flex;justify-content:space-between;">' +
+                "<span>" + p.proteinPct.toFixed(0) + "% · ~" + days + " dias (" + brl.format(monthly) + "/mês)</span>" +
+                "<span>&#9733; " + p.rating.toFixed(1).replace(".", ",") + "</span>" +
               "</div>" +
-              '<a class="cta-btn full-width" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Ver na loja &#8599;</a>' +
+              '<a class="cta-btn full-width" href="' + escapeHtml(p.url) + '" target="_blank" rel="noopener noreferrer">Ver oferta &#8599;</a>' +
             "</article>";
           }).join("");
         }
+      }
+
+      function renderResults() {
+        const items = getFiltered();
+        renderSummary(items);
+        renderChart(items);
+        renderTableAndCards(items);
       }
 
       document.getElementById("search-input").addEventListener("input", (e) => {
@@ -1515,13 +1166,9 @@
         });
       });
 
-      document.querySelectorAll("#weight-filter .seg-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#weight-filter .seg-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.weight = btn.dataset.weight;
-          renderResults();
-        });
+      document.getElementById("weight-select").addEventListener("change", (e) => {
+        state.weight = e.target.value;
+        renderResults();
       });
 
       const sortSelect = document.getElementById("sort-select");
@@ -1538,29 +1185,23 @@
         });
       });
 
-      document.getElementById("official-only").addEventListener("change", (e) => {
-        state.officialOnly = e.target.checked;
+      document.getElementById("official-chip").addEventListener("click", (e) => {
+        state.officialOnly = !state.officialOnly;
+        e.currentTarget.classList.toggle("active", state.officialOnly);
         renderResults();
       });
 
-      document.getElementById("hide-warnings").addEventListener("change", (e) => {
-        state.hideWarnings = e.target.checked;
+      document.getElementById("clean-chip").addEventListener("click", (e) => {
+        state.hideWarnings = !state.hideWarnings;
+        e.currentTarget.classList.toggle("active", state.hideWarnings);
         renderResults();
       });
 
-      const dailyInput = document.getElementById("daily-protein");
-      const presetBtns = document.querySelectorAll(".preset-btn");
-
-      function setDaily(val) {
-        const num = Math.max(5, Math.min(250, Number(val) || 30));
-        state.dailyProteinG = num;
-        dailyInput.value = num;
-        presetBtns.forEach((b) => b.classList.toggle("active", Number(b.dataset.daily) === num));
-        renderResults();
-      }
-
-      presetBtns.forEach((btn) => btn.addEventListener("click", () => setDaily(btn.dataset.daily)));
-      dailyInput.addEventListener("input", (e) => setDaily(e.target.value));
+      document.getElementById("chart-chip").addEventListener("click", (e) => {
+        state.showChart = !state.showChart;
+        e.currentTarget.classList.toggle("active", state.showChart);
+        renderChart(getFiltered());
+      });
 
       document.getElementById("reset-filters").addEventListener("click", () => {
         state.search = "";
@@ -1569,10 +1210,10 @@
         state.officialOnly = false;
         state.hideWarnings = false;
         document.getElementById("search-input").value = "";
-        document.getElementById("official-only").checked = false;
-        document.getElementById("hide-warnings").checked = false;
+        document.getElementById("weight-select").value = "ALL";
+        document.getElementById("official-chip").classList.remove("active");
+        document.getElementById("clean-chip").classList.remove("active");
         document.querySelectorAll("#store-filter .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.store === "ALL"));
-        document.querySelectorAll("#weight-filter .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.weight === "ALL"));
         renderResults();
       });
 
